@@ -6,10 +6,34 @@ const threadsUrl = "https://www.threads.com/@guardian_shinjuku_";
 const lineUrl = "https://line.me/ti/p/q5x7tURqhg";
 
 const pillars = [
-  { code: "01", tag: "LIVE", title: "新宿深夜實況", desc: "第一手街頭觀察、警力與掃蕩動態、忘年會與年末治安提醒。" },
-  { code: "02", tag: "AVOID", title: "東京避雷指南", desc: "拉客與黑心酒吧話術拆解、交友軟體陷阱、觀光客與在日生活防身手冊。" },
-  { code: "03", tag: "INSIGHT", title: "日本社會內幕", desc: "延伸日本社會與治安新聞的深度解析，完整呈現社群不便寫細的脈絡。" },
-  { code: "04", tag: "HUB", title: "全平台陣地彙整", desc: "一鍵串聯 Threads、X、note、方格子 Vocus、Dcard 與 Apple Podcast 受訪紀錄。" }
+  {
+    code: "01",
+    tag: "LIVE",
+    title: "新宿深夜實況",
+    desc: "第一手街頭觀察、警力與掃蕩動態、忘年會與年末治安提醒。",
+    href: "/live"
+  },
+  {
+    code: "02",
+    tag: "AVOID",
+    title: "東京避雷指南",
+    desc: "拉客與黑心酒吧話術拆解、交友軟體陷阱、觀光客與在日生活防身手冊。",
+    href: "/avoid"
+  },
+  {
+    code: "03",
+    tag: "INSIGHT",
+    title: "日本社會內幕",
+    desc: "延伸日本社會與治安新聞的深度解析，完整呈現社群不便寫細的脈絡。",
+    href: "/insight"
+  },
+  {
+    code: "04",
+    tag: "HUB",
+    title: "全平台陣地彙整",
+    desc: "一鍵串聯 Threads、X、note、方格子 Vocus、Dcard 與 Apple Podcast 受訪紀錄。",
+    href: "/hub"
+  }
 ];
 
 const channels = [
@@ -145,14 +169,24 @@ const channels = [
         margin-bottom: 44px;
       }
       .pillar {
+        text-decoration: none;
+        color: var(--text);
         background: var(--surface);
         border: 1px solid var(--border);
         border-radius: 14px;
         padding: 18px;
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.2s, border-color 0.2s;
+      }
+      .pillar:hover {
+        transform: translateY(-3px);
+        border-color: var(--cyan);
       }
       .pillar-top { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--cyan); font-weight: 700; }
       .pillar h3 { margin: 8px 0 6px; font-size: 1.1rem; }
-      .pillar p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+      .pillar p { margin: 0 0 12px; color: var(--muted); font-size: 0.9rem; flex: 1; }
+      .pillar-link { font-size: 0.82rem; color: var(--cyan); font-weight: 700; }
       .channels {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -207,14 +241,15 @@ const channels = [
       </section>
 
       <section aria-label="四大專欄">
-        <h2 class="section-title">內容規劃方向</h2>
+        <h2 class="section-title">四個核心頻道</h2>
         <div class="pillars">
           {pillars.map((item) => (
-            <article class="pillar">
+            <a class="pillar" href={item.href}>
               <div class="pillar-top"><span>#{item.code}</span><span>{item.tag}</span></div>
               <h3>{item.title}</h3>
               <p>{item.desc}</p>
-            </article>
+              <span class="pillar-link">進入專區 →</span>
+            </a>
           ))}
         </div>
       </section>
